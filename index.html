@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Wendy ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&display=swap" rel="stylesheet">
+
+<style>
+body{
+  margin:0;
+  background:black;
+  font-family: 'Orbitron', sans-serif;
+  overflow:hidden;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  height:100vh;
+  color:white;
+}
+
+/* Neon name */
+.neon{
+  font-size:60px;
+  color:#ff4fd8;
+  text-shadow:
+    0 0 8px #ff2fd1,
+    0 0 20px #ff2fd1,
+    0 0 40px #ff2fd1;
+  animation: glow 1.6s infinite alternate;
+}
+
+@keyframes glow{
+  from{ text-shadow:0 0 10px #ff2fd1,0 0 20px #ff2fd1;}
+  to{ text-shadow:0 0 20px #ff6bd6,0 0 50px #ff2fd1;}
+}
+
+.card{
+  background:#111;
+  border:1px solid rgba(255,0,120,.4);
+  padding:40px;
+  border-radius:20px;
+  width:340px;
+  text-align:center;
+  position:relative;
+  z-index:2;
+}
+
+button{
+  padding:12px 20px;
+  border-radius:14px;
+  border:none;
+  font-size:16px;
+  cursor:pointer;
+}
+
+.yes{
+  background:#ff2f92;
+  color:white;
+}
+
+.no{
+  background:transparent;
+  border:1px solid white;
+  color:white;
+  position:relative;
+}
+
+.hearts{
+  position:fixed;
+  top:-20px;
+  font-size:20px;
+  animation: fall linear forwards;
+}
+
+@keyframes fall{
+  to{ transform:translateY(110vh); opacity:0;}
+}
+
+.shake{
+  animation:shake .6s;
+}
+
+@keyframes shake{
+  0%{transform:translateX(0)}
+  25%{transform:translateX(-15px)}
+  50%{transform:translateX(15px)}
+  75%{transform:translateX(-10px)}
+  100%{transform:translateX(0)}
+}
+</style>
+</head>
+
+<body>
+
+<!-- Bad Bunny vibe music -->
+<iframe width="0" height="0"
+src="https://www.youtube.com/embed/7xA0gC5QwJk?autoplay=1&loop=1&playlist=7xA0gC5QwJk"
+frameborder="0" allow="autoplay"></iframe>
+
+<div class="card" id="card">
+
+<div id="start">
+<div class="neon">Wendy</div>
+<p style="color:#ff9adf">From Francisco… open if you can handle it 😏</p>
+<button class="yes" onclick="openCard()">Open</button>
+</div>
+
+<div id="main" style="display:none">
+<h2 style="color:#ff4fd8">Dear Wendy,</h2>
+<p>You’ve been on my mind more than my playlist lately.</p>
+<p>Main character energy. Dangerous. Addictive.</p>
+<p>So I’ll keep this simple…</p>
+
+<p style="font-weight:bold">Be my Valentine? 😌</p>
+
+<div style="display:flex; gap:20px; justify-content:center; margin-top:15px;">
+<button class="yes" onclick="sayYes()">Yes obviously 💘</button>
+<button class="no" id="noBtn">No</button>
+</div>
+</div>
+
+<div id="end" style="display:none">
+<h1>💃🔥🥀</h1>
+<h2 style="color:#ff4fd8">Knew you had taste.</h2>
+<p>Now don’t act surprised when I start acting like your favorite decision.</p>
+<p style="color:#ff4fd8">— Francisco</p>
+</div>
+
+</div>
+
+<script>
+function openCard(){
+ document.getElementById("start").style.display="none";
+ document.getElementById("main").style.display="block";
+}
+
+// running no button
+const noBtn = document.getElementById("noBtn");
+noBtn.addEventListener("mouseover",moveNo);
+noBtn.addEventListener("click",moveNo);
+
+function moveNo(){
+ const x = Math.random()*200-100;
+ const y = Math.random()*120-60;
+ noBtn.style.transform=`translate(${x}px,${y}px)`;
+}
+
+// yes pressed
+function sayYes(){
+ document.getElementById("main").style.display="none";
+ document.getElementById("end").style.display="block";
+ document.getElementById("card").classList.add("shake");
+}
+
+// falling hearts
+setInterval(()=>{
+ const heart=document.createElement("div");
+ heart.className="hearts";
+ heart.innerHTML="❤️";
+ heart.style.left=Math.random()*100+"vw";
+ heart.style.fontSize=(Math.random()*20+15)+"px";
+ heart.style.animationDuration=(Math.random()*3+3)+"s";
+ document.body.appendChild(heart);
+ setTimeout(()=>heart.remove(),6000);
+},400);
+</script>
+
+</body>
+</html>
